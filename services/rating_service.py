@@ -9,6 +9,7 @@ from database.database import EngineConn
 from models.models import Rating
 from recommender.sgs import sgs_recommender
 from recommender.ibcf import ibcf_recommender
+from recommender.lightFM import lightFM_recommender
 engine = EngineConn()
 
 
@@ -36,6 +37,9 @@ def export_recent_ratings_csv():
         
         # ibcf 으로 추천된 csv 생성
         ibcf_recommender.apply_ibcf(df)
+
+        # lightFM으로 생성된 추천 모델 데이터셋 생성
+        lightFM_recommender.apply_lightFM(df)
 
         output_dir = os.path.join(os.path.dirname(__file__), "../csv_files")
         os.makedirs(output_dir, exist_ok=True)

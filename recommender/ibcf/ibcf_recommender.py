@@ -5,7 +5,6 @@ import numpy as np
 from datetime import datetime
 from sklearn.metrics.pairwise import cosine_similarity
 
-# 스크립트 기준 폴더
 dir = os.path.dirname(os.path.abspath(__file__))
 
 def apply_ibcf(df: pd.DataFrame):
@@ -28,7 +27,7 @@ def apply_ibcf(df: pd.DataFrame):
     # CSV 저장
     output_file = os.path.join(output_folder, f"item_sim_{now_str}.csv")
     item_sim.to_csv(output_file, index=False)
-    print(f"User-based CF 추천 결과 CSV 저장 완료: {output_file}")
+    print(f"User-based CF 추천 결과 저장 완료: {output_file}")
  
 
 def get_productIds_by_ibcf(product_id: int,top_n: int) -> list:

@@ -11,6 +11,7 @@ from datetime import datetime, timedelta
 from fastapi.responses import JSONResponse
 from recommender.sgs.sgs_recommender import get_productIds_by_sgs
 from recommender.ibcf.ibcf_recommender import get_productIds_by_ibcf
+from recommender.lightFM.lightFM_recommender import get_productIds_by_lightFM
 
 router = APIRouter()
 
@@ -80,6 +81,10 @@ def get_prdouctIds_ibcf(product_id: int , top_n: int):
     top_product_ids = get_productIds_by_ibcf(product_id,top_n)
     return JSONResponse(content={"top_product_ids": top_product_ids})
 
+@router.get("/lightFM/{user_id}/{top_n}")
+def get_productIds_lightFM(user_id: int , top_n: int):
+    top_product_ids = get_productIds_by_lightFM(user_id,top_n)
+    return JSONResponse(content={"top_product_ids": top_product_ids})
 
 @router.post("/insert_dummy_ratings")
 def insert_dummy_ratings(count: int = 200):

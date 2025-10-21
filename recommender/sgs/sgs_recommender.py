@@ -40,7 +40,7 @@ def apply_steam_game_score(df: pd.DataFrame):
     output_file = os.path.join(output_folder, f"sgs_products_sorted_{now_str}.csv")
     sorted_products.to_csv(output_file, index=False, encoding="utf-8-sig")
 
-    print(f"steam game score 기준 내림차순 추천 결과 CSV 저장 완료: {output_file}")
+    print(f"steam game score 추천 CSV 저장 완료: {output_file}")
 
 def get_productIds_by_sgs(top_n: int) -> list:
     output_folder = os.path.join(dir, "output")
